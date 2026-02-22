@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: nexora-dashboard
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/nexora_dashboard?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: Riy@120204
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8080
+
+# JWT Configuration
+app:
+  jwt:
+    secret: NexoraEnterpriseDashboardSuperSecretKeyThatIsAtLeast256BitsLongForHS256Algorithm2024
+    access-token-expiration: 900000      # 15 minutes
+    refresh-token-expiration: 604800000  # 7 days
+
+logging:
+  level:
+    com.nexora.dashboard: DEBUG
+    org.springframework.security: DEBUG
