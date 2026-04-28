@@ -52,7 +52,10 @@ import { selectAuthLoading, selectAuthError } from '../../store/auth/auth.select
             </div>
 
             <div class="mb-6">
-              <label class="block text-sm font-medium text-primary-200 mb-1.5">Password</label>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block text-sm font-medium text-primary-200">Password</label>
+                <a href="#" (click)="forgotPassword($event)" class="text-sm text-primary-400 hover:text-primary-300 transition-colors">Forgot password?</a>
+              </div>
               <input type="password" formControlName="password"
                      class="w-full px-4 py-2.5 bg-white/10 border border-white/20 rounded-lg text-white
                             placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary-400
@@ -127,5 +130,11 @@ export class LoginComponent {
 
     fillCredentials(email: string, password: string): void {
         this.loginForm.patchValue({ email, password });
+    }
+
+    forgotPassword(event: Event): void {
+        event.preventDefault();
+        // TODO: Implement actual forgot password routing/logic
+        alert('Forgot password feature coming soon!');
     }
 }
